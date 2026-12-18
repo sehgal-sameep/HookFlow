@@ -1,0 +1,3 @@
+# Operational HTTP API
+
+`GET /actuator/health/liveness` reports application liveness. `GET /actuator/health/readiness` checks application readiness, PostgreSQL, Kafka broker metadata and Valkey. Healthy probes return HTTP 200 and a JSON status of UP. A down dependency yields HTTP 503 on readiness. The local Compose deployment exposes these endpoints on loopback. Business APIs begin in later phases.
