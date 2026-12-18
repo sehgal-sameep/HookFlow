@@ -9,6 +9,11 @@
   <artifactId>hookflow-app</artifactId>
   <dependencies>
     <dependency>
+      <groupId>io.hookflow</groupId>
+      <artifactId>hookflow-identity</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-webmvc</artifactId>
     </dependency>

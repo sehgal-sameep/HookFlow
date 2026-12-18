@@ -45,6 +45,7 @@ services:
     ports:
       - "127.0.0.1:${HOOKFLOW_PORT:-8080}:8080"
     environment:
+      HOOKFLOW_JWT_SECRET: ${HOOKFLOW_JWT_SECRET:?Set HOOKFLOW_JWT_SECRET in .env}
       HOOKFLOW_DB_URL: jdbc:postgresql://postgres:5432/hookflow
       HOOKFLOW_DB_PASSWORD: ${HOOKFLOW_DB_PASSWORD:?Set HOOKFLOW_DB_PASSWORD in .env}
       HOOKFLOW_KAFKA_SERVERS: kafka:9092

@@ -1,10 +1,10 @@
 # HookFlow
 
-HookFlow is a self-hosted webhook delivery platform in development. Phase 1 supplies the backend runtime and local infrastructure.
+HookFlow is a self-hosted webhook delivery platform in development. The backend currently supports tenant registration, dashboard authentication and tenant-scoped integration credentials.
 
 ## Local startup
 
-Install Docker Engine with Compose v2 and create a root `.env` containing `HOOKFLOW_DB_PASSWORD=<your-generated-local-password>`. Keep that value across restarts of the PostgreSQL volume. Optionally set `HOOKFLOW_PORT` if 8080 is in use.
+Install Docker Engine with Compose v2 and create a root `.env` containing `HOOKFLOW_DB_PASSWORD=<your-generated-local-password>`. Also set `HOOKFLOW_JWT_SECRET` to the base64 encoding of 32 independently generated random bytes (for example, generate it locally with `openssl rand -base64 32`). Keep both values across restarts. Optionally set `HOOKFLOW_PORT` if 8080 is in use.
 
 ```sh
 docker compose up --build --wait
@@ -21,4 +21,4 @@ With JAVA_HOME pointing to a JDK 25 installation, run `./mvnw verify` or `.\mvnw
 
 See [implementation status](docs/IMPLEMENTATION_STATUS.md), [API specification](docs/API_SPECIFICATION.md), and [database design](docs/DATABASE_DESIGN.md).
 
-Run `./mvnw -Pintegration verify` with Docker running to execute both the unit tests and the Testcontainers integration test. It starts isolated PostgreSQL, Kafka and Valkey containers, verifies the Flyway baseline, and calls the application's HTTP readiness endpoint.
+Run `./mvnw -Pintegration verify` with Docker running to execute both the unit tests and the Testcontainers integration suite. It exercises Flyway, HTTP readiness, authentication, tenant isolation, membership changes, and the API key lifecycle against isolated infrastructure.
